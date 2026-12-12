@@ -12,12 +12,15 @@ A time-loop platformer in eight rooms. Work with recordings of your past runs to
 2. Stand on a free switch and press **E** to record an echo. The recording now retraces your route and holds the switch.
 3. Cross the new platform. Combine multiple recordings in the later rooms. Use **R** to retry the current attempt and **P** to pause. Touch controls are included.
 
+Try **Demo** in the last room. Pause it and switch between the three echoes to see which platform each one holds. Download a win to JSON and reopen it from **How to play**. The [controls and replay guide](docs/replays.md) covers small screens, assisted stops, undo and the file format.
+
 ## How it works
 
 - `src/world.ts` separates fixed-step movement, collision handling, switch activation and replay validation from the renderer.
 - `src/art.js` draws the layered city, water, masonry and character animation in Canvas 2D.
 - `src/main.js` manages recordings, progress, keyboard and touch input.
-- The tests replay solutions through every room and reject invalid exits.
+- `src/film.js` validates histories, builds the chapter timeline and generates all eight examples from movement cues.
+- The tests replay solutions through every room and reject invalid exits. See [browser checks](docs/replays.md#reproducible-checks) to test a complete win in Edge or Chromium.
 
 ## Run locally
 
@@ -39,5 +42,7 @@ The local server accepts JSON at `POST /api/lab`. The portfolio mounts the same 
 ## Scope
 
 The eight layouts are handcrafted. A run can be validated for consistency, but a replay cannot establish the identity of the player. Progress is local to the current browser.
+
+The title uses [Bitter](https://github.com/solmatas/BitterPro) by the Bitter Project Authors, bundled locally with its SIL Open Font License 1.1.
 
 Part of Ivan Beneda’s December 2026 portfolio, developed with AI assistance.
